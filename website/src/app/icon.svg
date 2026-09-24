@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="bredwood">
+  <rect width="32" height="32" rx="7" fill="#f4f5f6" />
+  <path d="M7 9.5 L24 6.5 M7 9.5 L16 25 M16 25 L24 6.5" stroke="#7a1c2e" stroke-opacity="0.45" stroke-width="1.6" />
+  <circle cx="7" cy="9.5" r="3.6" fill="#7a1c2e" />
+  <circle cx="16" cy="25" r="3" fill="#7a1c2e" fill-opacity="0.75" />
+  <circle cx="24" cy="6.5" r="3.6" fill="#4f7c5f" />
+</svg>
