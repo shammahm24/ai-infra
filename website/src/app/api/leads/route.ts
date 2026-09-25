@@ -82,8 +82,11 @@ export async function POST(request: Request) {
     userAgent: lead.userAgent,
   };
 
+  const databaseConfigured = isDatabaseConfigured();
+  const mailConfigured = isMailgunConfigured();
+
   let stored = false;
-  if (isDatabaseConfigured()) {
+  if (databaseConfigured) {
     try {
       await storeLead(lead);
       stored = true;
@@ -94,7 +97,7 @@ export async function POST(request: Request) {
 
   let notified = false;
   let confirmationSent = false;
-  if (isMailgunConfigured()) {
+  if (mailConfigured) {
     if (meta.to) {
       try {
         await sendEmail({ to: meta.to, ...buildLeadNotification(lead, meta) });
@@ -116,15 +119,26 @@ export async function POST(request: Request) {
   }
 
   if (!stored && !notified) {
-    if (process.env.NODE_ENV === "production") {
-      console.error("[leads] submission dropped: neither DATABASE_URL nor Mailgun is configured");
+    // Nothing captured this submission. Report it precisely: a *failed*
+    // transport is a different problem from an absent one, and neither may be
+    // reported to the visitor as success.
+    const anyConfigured = databaseConfigured || mailConfigured;
+
+    console.error("[leads] submission not captured", {
+      database: databaseConfigured ? "configured but failed" : "not configured",
+      mail: mailConfigured ? "configured but failed" : "not configured",
+      notificationRecipient: meta.to ? "set" : "unset",
+    });
+
+    if (anyConfigured || process.env.NODE_ENV === "production") {
       return NextResponse.json(
         { ok: false, error: "We could not record your request. Please email us directly." },
         { status: 500 },
       );
     }
 
-    // Local development without credentials: keep the form flow testable.
+    // Local development with nothing configured at all: keep the form flow
+    // testable on a machine that has no credentials.
     console.info("[leads] no storage or mail transport configured; logging submission", lead);
     return NextResponse.json({ ok: true, confirmationSent: false });
   }

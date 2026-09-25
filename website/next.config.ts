@@ -16,6 +16,15 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },
+      // Never let a proxy or browser cache the signup viewer.
+      {
+        source: "/leads",
+        headers: [{ key: "Cache-Control", value: "no-store" }],
+      },
+      {
+        source: "/leads/:path*",
+        headers: [{ key: "Cache-Control", value: "no-store" }],
+      },
     ];
   },
 };

@@ -6,10 +6,12 @@
     "dev": "next dev --port 3000",
     "build": "next build",
     "start": "next start --port 3000",
-    "test": "tsc -p tsconfig.test.json && node .test-build/scripts/check-leads.js",
+    "test": "tsc -p tsconfig.test.json && node .test-build/scripts/check-leads.js && node .test-build/scripts/check-admin-auth.js",
+    "check:mailgun": "tsc -p tsconfig.test.json && node .test-build/scripts/check-mailgun.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "mailgun.js": "^14.0.1",
     "marked": "^15.0.0",
     "next": "^15.0.0",
     "pg": "^8.13.0",
