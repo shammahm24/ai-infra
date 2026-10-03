@@ -246,8 +246,12 @@ through `src/lib/posts.ts`.
 
 The `Dockerfile` builds a Next.js standalone image: dependencies, then
 `npm run build`, then a minimal `node:22-alpine` runner that copies
-`.next/standalone`, `.next/static` and `content/`. The container listens on port
-3000 as a non-root user.
+`.next/standalone`, `.next/static`, `content/` and `public/`. The container
+listens on port 3000 as a non-root user.
+
+The `public/` copy is not optional: Next's standalone output does not include it,
+so any static asset is served fine in local dev and 404s in the container
+without that line.
 
 In Coolify, set the environment variables above on the application, including
 the `NEXT_PUBLIC_*` ones, and expose port 3000. Point the domain at the
@@ -291,6 +295,7 @@ src/lib/            site config, blog loader, validation, auth, Mailgun, Postgre
 src/middleware.ts   Basic auth in front of /leads
 content/blog/       markdown posts
 db/schema.sql       leads table
+public/screenshots/ interface previews used by the Product preview section
 scripts/            dependency-free checks for lead capture and admin auth
 ```
 

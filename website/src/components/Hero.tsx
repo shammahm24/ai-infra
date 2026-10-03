@@ -28,9 +28,7 @@ export default function Hero() {
             </Link>
           </div>
 
-          <p className="mt-7 text-[0.8125rem] text-ink-mute">
-            In development with a small group of design partners.
-          </p>
+
         </div>
 
         <div className="min-w-0 lg:col-span-5">
