@@ -7,17 +7,22 @@ export const site = {
   brand: "bredwood",
   brandSuffix: ".com",
   product: "ArchitectureOS",
-  tagline: "The architecture operating system for engineering teams.",
+  category: "Agentic DevOps",
+  tagline: "Agentic DevOps for multi-cloud infrastructure.",
+  /** Short, for metadata and index cards. */
   description:
-    "ArchitectureOS continuously synchronizes architecture, infrastructure, deployment configuration, and production reality so engineering teams always understand how their systems actually work.",
+    "ArchitectureOS designs, deploys and maintains your cloud infrastructure. Connect your repository, choose between costed designs, and get Terraform you own.",
+  /** Long, for the hero. */
+  heroSubheadline:
+    "Connect your repository. ArchitectureOS learns how your application works, proposes up to three infrastructure designs with the tradeoffs named and the running cost estimated, then generates, deploys and maintains the Terraform across AWS and GCP.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://bredwood.com").replace(/\/$/, ""),
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@bredwood.com",
 } as const;
 
 export const nav = [
-  { label: "Product", href: "/#product" },
   { label: "Problems", href: "/#problems" },
   { label: "How It Works", href: "/#how-it-works" },
+  { label: "Multi-Cloud", href: "/#multi-cloud" },
   { label: "Blog", href: "/blog" },
   { label: "Design Partners", href: "/#design-partners" },
   { label: "About", href: "/#about" },

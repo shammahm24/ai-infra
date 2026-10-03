@@ -10,7 +10,7 @@ export default function BlogHighlight() {
     <Section
       eyebrow="Blog"
       title="Why This Problem Exists"
-      description="Notes on architecture drift, dependency mapping, and keeping design and production in the same conversation."
+      description="Notes on infrastructure design, architecture drift, and the work of keeping production correct over time."
     >
       <div className="grid gap-4 md:grid-cols-3">
         {posts.map((post) => (

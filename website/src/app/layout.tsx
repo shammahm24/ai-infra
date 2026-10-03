@@ -13,7 +13,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const headline = `${site.product} — Architecture That Stays Accurate`;
+const headline = `${site.product} — Design, build, and run your infrastructure from one platform`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -24,13 +24,14 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.brand,
   keywords: [
-    "architecture drift",
-    "architecture as code",
-    "dependency mapping",
-    "platform engineering",
-    "cloud native",
-    "kubernetes",
+    "agentic devops",
+    "cloud infrastructure automation",
+    "infrastructure as code",
+    "multi-cloud",
     "terraform",
+    "aws",
+    "gcp",
+    "architecture",
   ],
   authors: [{ name: site.brand }],
   openGraph: {

@@ -2,24 +2,44 @@ import Section from "./Section";
 
 const QUESTIONS = [
   {
-    question: "Is this a diagramming tool?",
+    question: "Is this another AI Terraform generator?",
     answer:
-      "No. ArchitectureOS focuses on maintaining an accurate understanding of architecture as systems evolve. A diagram is one possible view of that model, never the source of it.",
+      "No. Terraform is the output, not the product. The work is understanding the application, choosing between designs that fit it, and keeping the result correct as the system changes.",
   },
   {
     question: "Does it replace Terraform?",
     answer:
-      "No. It complements infrastructure tooling by understanding relationships and system behaviour. Your Terraform, Kubernetes manifests and cloud resources stay exactly where they are.",
+      "No. It writes the Terraform, and you keep it. Your existing tooling and workflows stay where they are.",
+  },
+  {
+    question: "What access does it need?",
+    answer:
+      "Read-only to begin. Write access is granted explicitly, scoped to what a step requires, and revocable — you can remove it and we lose access.",
+  },
+  {
+    question: "Where are my secrets stored?",
+    answer:
+      "In your cloud provider's secret manager. Environment variables never persist on our platform.",
+  },
+  {
+    question: "Can it change production without me?",
+    answer:
+      "No. Production changes require your approval. Test environments can be created on demand, and torn down.",
   },
   {
     question: "Which cloud providers are supported?",
     answer:
-      "Initially AWS, with future support for Azure and GCP. Kubernetes and Terraform are supported from the start because that is where most of the drift originates.",
+      "AWS and GCP first, with Azure to follow. Access is opening in stages with design partners.",
   },
   {
-    question: "Is this for startups?",
+    question: "I already have infrastructure. Where do I start?",
     answer:
-      "The initial focus is engineering organizations managing complex production environments. If your architecture fits on one whiteboard, you do not need this yet.",
+      "From your Terraform or CDK. If you have no infrastructure as code at all, we assess the running system and produce the documentation, so everything is traceable from that point on.",
+  },
+  {
+    question: "Who is this for?",
+    answer:
+      "Teams that have to make architecture decisions and also carry the pager — usually without a dedicated infrastructure or platform function. Early access is opening with a small number of design partners.",
   },
 ];
 

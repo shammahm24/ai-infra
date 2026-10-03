@@ -2,28 +2,28 @@ import Section from "./Section";
 
 const PROBLEMS = [
   {
-    title: "Drift happens by default",
-    body: "The architecture diagram no longer matches production, and nobody notices until an incident or a review.",
+    title: "The design is never written down",
+    body: "It exists as a mix of console state, Terraform, and the memory of whoever made the last change.",
   },
   {
-    title: "Infrastructure outpaces documentation",
-    body: "Infrastructure evolves faster than documentation, so the written record falls behind the running system.",
+    title: "Cost is discovered, not planned",
+    body: "You learn what the architecture costs from the invoice, months after the decisions were made.",
   },
   {
-    title: "Onboarding takes months",
-    body: "New engineers struggle to understand dependencies because that knowledge is scattered across tools and people.",
+    title: "Lock-in is accidental",
+    body: "Provider-specific choices accumulate one at a time, until moving anything becomes impractical.",
   },
   {
-    title: "Reviews run on incomplete information",
-    body: "Design reviews happen with incomplete information, so system-wide impact is assessed from memory.",
+    title: "There is no architect",
+    body: "The decisions a solutions architect would make are made by whoever happens to be on call.",
   },
   {
-    title: "Compliance lacks visibility",
-    body: "Security and compliance teams have no reliable view of the architecture, so every review becomes manual archaeology.",
+    title: "Deployment is a leap",
+    body: "Infrastructure changes are applied without knowing the cost, or the blast radius, in advance.",
   },
   {
-    title: "Knowledge lives in people's heads",
-    body: "Critical architecture knowledge sits with a handful of engineers, and leaves when they do.",
+    title: "The reasoning is tacit",
+    body: "Why the infrastructure looks the way it does lives in a few people's heads, and leaves when they do.",
   },
 ];
 
@@ -32,8 +32,8 @@ export default function Problem() {
     <Section
       id="problems"
       eyebrow="The problem"
-      title="Your Architecture Is Already Out of Date"
-      description="Every engineering organisation accumulates the same six failures. They are not discipline problems, they are structural ones."
+      title="Infrastructure Gets Decided, Not Designed"
+      description="Most teams provision infrastructure reactively. A service needs a database, so one appears. Latency becomes a problem, so a cache is added. No single decision is wrong — but nobody chose the architecture, so nobody can explain it, price it, or change it safely."
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {PROBLEMS.map((problem, index) => (

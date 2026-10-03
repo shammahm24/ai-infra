@@ -7,6 +7,29 @@ The site's job at this stage is **market validation**, not conversion: it should
 generate conversations with engineering leaders, so the copy is deliberately
 technical and free of marketing hype.
 
+## What the site says
+
+**Agentic DevOps for multi-cloud infrastructure.** ArchitectureOS designs,
+deploys and maintains cloud infrastructure: connect a repository, choose between
+up to three costed designs, then generate, deploy and maintain the Terraform
+across AWS and GCP.
+
+Copy constraints agreed with the business, worth preserving through edits:
+
+- **Multi-cloud only.** Do not claim hybrid or on-premises support.
+- **"Portable by design"**, never failover or one-click migration between
+  providers.
+- **No pricing on the site yet** — the platform's credit-based model is not
+  settled.
+- Security claims stay at the level of **principles** (read-only first, scoped and
+  revocable write access, secrets in the customer's cloud, production gated), not
+  implementation promises.
+- **Nothing is built yet**, so the site must not imply a live product. The hero and
+  footer both say it is in development with design partners.
+
+Two cost concepts, easy to conflate: the *customer's* infrastructure cost per
+design is a headline feature; the *platform's* own pricing is not published.
+
 - Next.js 15 (App Router) + TypeScript
 - Tailwind CSS v4
 - `marked` for blog markdown, `pg` for optional PostgreSQL capture
@@ -251,9 +274,11 @@ blueprint grid, a grain overlay and slow-drifting bubbles. All of it is
 decorative, sits behind the content, and stops animating under
 `prefers-reduced-motion`.
 
-The hero diagram (`src/components/ArchitectureGraph.tsx`) shows declared intent
-and observed reality reconciled into one architecture model, using burgundy for
-declared inputs and sage for observed ones.
+The hero visual (`src/components/PipelineDiagram.tsx`) renders the product
+pipeline — understand, design, validate, production, operate — as flow content
+rather than a fixed-width graphic, so it reflows on narrow screens instead of
+widening the page. Operate loops back into design, which is the point of the
+product.
 
 ---
 

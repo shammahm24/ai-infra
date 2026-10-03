@@ -1,22 +1,24 @@
 import BlogHighlight from "@/components/BlogHighlight";
 import Contact from "@/components/Contact";
 import DesignPartners from "@/components/DesignPartners";
+import EntryPaths from "@/components/EntryPaths";
 import Faq from "@/components/Faq";
 import Founder from "@/components/Founder";
 import Hero from "@/components/Hero";
 import HowItWorks from "@/components/HowItWorks";
+import MultiCloud from "@/components/MultiCloud";
 import Problem from "@/components/Problem";
-import Solution from "@/components/Solution";
-import Vision from "@/components/Vision";
+import TrustControl from "@/components/TrustControl";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
       <Problem />
-      <Solution />
       <HowItWorks />
-      <Vision />
+      <EntryPaths />
+      <MultiCloud />
+      <TrustControl />
       <BlogHighlight />
       <DesignPartners />
       <Founder />

@@ -90,7 +90,7 @@ export function buildLeadConfirmation(lead: Lead, meta: SubmissionMeta): EmailBo
       "",
       `Thanks for your interest in ${site.product}. You are on the early access list, and this email confirms your details are with us.`,
       "",
-      `${site.product} keeps architecture, infrastructure definitions, deployment configuration, and production reality synchronized, so engineering teams stop relying on diagrams that quietly go stale.`,
+      `${site.product} designs, deploys and maintains cloud infrastructure. You connect a repository, choose between costed designs, and keep the Terraform.`,
       "",
       "We will write to you when access opens.",
       "",

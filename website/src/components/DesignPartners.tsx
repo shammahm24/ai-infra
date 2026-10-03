@@ -14,8 +14,8 @@ export default function DesignPartners() {
     <Section
       id="design-partners"
       eyebrow="Design partner program"
-      title="Join the Design Partner Program"
-      description="We are working closely with a small number of engineering organizations to define the future of architecture management."
+      title="The Architect Your Team Doesn't Have"
+      description="We are working closely with a small number of teams to define how infrastructure gets designed, deployed and maintained. Design partners shape what we build first."
     >
       <div className="card p-6 sm:p-8">
         <div className="grid gap-9 lg:grid-cols-2 lg:items-center lg:gap-12">
@@ -33,11 +33,14 @@ export default function DesignPartners() {
 
           <div className="lg:border-l lg:border-ink/8 lg:pl-12">
             <p className="text-[0.875rem] text-ink-soft">
-              We are looking for teams with genuine architecture pain: multiple clouds, Kubernetes, a
-              Terraform estate, and a dependency map that only a few people can reconstruct from
-              memory.
+              We are looking for teams running real production infrastructure — a Terraform estate,
+              more than one environment, and architecture decisions that currently rest with one or
+              two people.
             </p>
-            <Link href="/?interest=design-partner#contact" className="btn btn-primary mt-6 w-full sm:w-auto">
+            <Link
+              href="/?interest=design-partner#contact"
+              className="btn btn-primary mt-6 w-full sm:w-auto"
+            >
               Apply for Design Partner Program
             </Link>
             <p className="mt-3 text-[0.75rem] text-ink-mute">

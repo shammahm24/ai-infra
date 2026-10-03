@@ -30,7 +30,7 @@ export default function Founder() {
       id="about"
       eyebrow="About"
       title="Built by Engineers Who Have Operated at Scale"
-      description="ArchitectureOS is built by engineers who have run the systems it is designed to describe. The problems on this page are ones we hit first-hand, repeatedly, and found no durable answer for."
+      description="ArchitectureOS is built by engineers who have designed, deployed and operated production infrastructure. Every problem on this page is one we hit first-hand, repeatedly, and found no durable answer for."
     >
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {POINTS.map((point) => (

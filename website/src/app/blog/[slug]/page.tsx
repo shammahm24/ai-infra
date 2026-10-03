@@ -78,8 +78,8 @@ export default async function BlogPostPage({ params }: PageProps) {
             {site.product} is in early access
           </h2>
           <p className="mt-2 text-[0.8125rem] text-ink-soft">
-            We are working with a small number of engineering teams to keep architecture,
-            infrastructure, and production reality synchronized.
+            We are working with a small number of teams to define how infrastructure gets designed,
+            deployed and maintained.
           </p>
           <Link href="/?interest=early-access#contact" className="btn btn-primary mt-5">
             Request Early Access

@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 const NEXT_STEPS = [
   "We read every submission and reply personally, usually within a few days.",
-  "We ask about your stack and where architecture knowledge breaks down today.",
+  "We ask how your infrastructure is designed today, and where the decisions actually get made.",
   "If it is a fit, we open early access or set up a design partner conversation.",
 ];
 
@@ -14,7 +14,7 @@ export default function Contact() {
       id="contact"
       eyebrow="Contact"
       title="Request Early Access"
-      description="Tell us about your environment. Early access is opening in stages, and design partner slots are limited."
+      description="Tell us about the infrastructure you run today. Early access is opening in stages, and design partner slots are limited."
     >
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
