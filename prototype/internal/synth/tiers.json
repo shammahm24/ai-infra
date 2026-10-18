@@ -1,0 +1,38 @@
+{
+  "_comment": "Tiers are an architectural policy, not a design: a standard set of options a solutions architect would offer. Which capabilities a design actually contains is derived from the application's evidence; the tier only decides how much resilience to buy and what to add on top.",
+  "tiers": [
+    {
+      "id": "minimal",
+      "label": "Lean",
+      "summary": "The cheapest shape that still separates compute from data. One zone, no redundancy.",
+      "compute": "compute.container_service",
+      "add": ["platform.logging"],
+      "multi_az": false
+    },
+    {
+      "id": "balanced",
+      "label": "Balanced",
+      "summary": "Managed containers with a multi-zone database, a cache and monitoring.",
+      "compute": "compute.container_service",
+      "add": ["platform.logging", "platform.monitoring", "compute.registry", "data.cache"],
+      "multi_az": true
+    },
+    {
+      "id": "resilient",
+      "label": "Resilient",
+      "summary": "Managed Kubernetes across two zones with a CDN and a queue, built for a 99.9% target.",
+      "compute": "compute.kubernetes",
+      "add": [
+        "platform.logging",
+        "platform.monitoring",
+        "compute.registry",
+        "data.cache",
+        "messaging.queue",
+        "edge.cdn",
+        "platform.iam",
+        "edge.waf"
+      ],
+      "multi_az": true
+    }
+  ]
+}

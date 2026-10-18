@@ -1,0 +1,44 @@
+{
+  "_comment": "Commercial and deploy metadata, keyed by the same resource types as icon_map.json. icon_map.json owns the capability vocabulary (label, layer, icons); this file owns price and deploy ordering. Prices are illustrative single-region monthly list figures at three footprints, not quotes: small is a one-instance starting point, large is a busy production deployment.",
+  "deploy_stages": ["foundation", "data", "messaging", "compute", "edge", "observability"],
+  "types": {
+    "edge.load_balancer": { "price": { "small": 18, "medium": 25, "large": 40 }, "deploy_stage": "edge" },
+    "edge.cdn": { "price": { "small": 1, "medium": 8, "large": 30 }, "deploy_stage": "edge", "lock_in": "cache-key and header behaviour" },
+    "edge.dns": { "price": { "small": 1, "medium": 1, "large": 2 }, "deploy_stage": "edge" },
+    "edge.api_gateway": { "price": { "small": 4, "medium": 12, "large": 30 }, "deploy_stage": "edge" },
+    "edge.waf": { "price": { "small": 8, "medium": 15, "large": 35 }, "deploy_stage": "edge" },
+    "edge.nat_gateway": { "price": { "small": 32, "medium": 32, "large": 64 }, "deploy_stage": "foundation" },
+
+    "compute.container_service": { "price": { "small": 12, "medium": 45, "large": 140 }, "deploy_stage": "compute" },
+    "compute.kubernetes": { "price": { "small": 90, "medium": 220, "large": 520 }, "deploy_stage": "compute", "lock_in": "cluster add-ons and node-group configuration" },
+    "compute.vm": { "price": { "small": 15, "medium": 35, "large": 90 }, "deploy_stage": "compute" },
+    "compute.serverless": { "price": { "small": 5, "medium": 20, "large": 60 }, "deploy_stage": "compute" },
+    "compute.batch": { "price": { "small": 6, "medium": 20, "large": 60 }, "deploy_stage": "compute" },
+    "compute.registry": { "price": { "small": 1, "medium": 3, "large": 10 }, "deploy_stage": "foundation" },
+
+    "data.relational_postgres": { "price": { "small": 15, "medium": 35, "large": 90 }, "deploy_stage": "data", "lock_in": "Aurora and RDS specifics" },
+    "data.relational_mysql": { "price": { "small": 18, "medium": 40, "large": 100 }, "deploy_stage": "data", "lock_in": "Aurora and RDS specifics" },
+    "data.document": { "price": { "small": 5, "medium": 15, "large": 40 }, "deploy_stage": "data" },
+    "data.cache": { "price": { "small": 12, "medium": 30, "large": 80 }, "deploy_stage": "data" },
+    "data.object_storage": { "price": { "small": 1, "medium": 5, "large": 20 }, "deploy_stage": "data" },
+    "data.warehouse": { "price": { "small": 60, "medium": 180, "large": 480 }, "deploy_stage": "data" },
+    "data.streaming": { "price": { "small": 5, "medium": 15, "large": 40 }, "deploy_stage": "data" },
+    "data.search": { "price": { "small": 20, "medium": 60, "large": 160 }, "deploy_stage": "data" },
+
+    "messaging.queue": { "price": { "small": 1, "medium": 3, "large": 10 }, "deploy_stage": "messaging" },
+    "messaging.pubsub": { "price": { "small": 1, "medium": 3, "large": 8 }, "deploy_stage": "messaging", "lock_in": "provider delivery semantics" },
+    "messaging.event_bus": { "price": { "small": 1, "medium": 2, "large": 6 }, "deploy_stage": "messaging" },
+
+    "platform.secrets": { "price": { "small": 1, "medium": 2, "large": 5 }, "deploy_stage": "foundation", "lock_in": "provider secret format" },
+    "platform.kms": { "price": { "small": 1, "medium": 2, "large": 5 }, "deploy_stage": "foundation" },
+    "platform.iam": { "price": { "small": 0, "medium": 0, "large": 0 }, "deploy_stage": "foundation" },
+    "platform.monitoring": { "price": { "small": 2, "medium": 8, "large": 25 }, "deploy_stage": "observability", "lock_in": "provider metric and alarm model" },
+    "platform.logging": { "price": { "small": 2, "medium": 8, "large": 25 }, "deploy_stage": "observability" },
+    "platform.cicd": { "price": { "small": 1, "medium": 5, "large": 15 }, "deploy_stage": "foundation" },
+    "platform.network": { "price": { "small": 0, "medium": 0, "large": 0 }, "deploy_stage": "foundation" },
+
+    "external.client": { "price": { "small": 0, "medium": 0, "large": 0 }, "deploy_stage": "external" },
+    "external.third_party": { "price": { "small": 0, "medium": 0, "large": 0 }, "deploy_stage": "external" },
+    "external.on_prem": { "price": { "small": 0, "medium": 0, "large": 0 }, "deploy_stage": "external" }
+  }
+}

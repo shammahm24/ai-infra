@@ -1,0 +1,361 @@
+{{define "signals"}}{{range .}}<span class="signal {{.Level}}">{{.Text}}</span>{{end}}{{end}}
+
+{{define "repo_card"}}
+<div class="panel">
+  <div class="row between">
+    <h3 style="margin-top:0">{{.Name}}</h3>
+    {{if .AnalysedAt.IsZero}}{{else}}<span class="mono-note">scanned {{.AnalysedAt.Format "2006-01-02 15:04"}} UTC</span>{{end}}
+  </div>
+  <p class="mono-note">{{.Source}}</p>
+  <div class="row tags" style="margin:8px 0">
+    {{range .Evidence.Languages}}<span class="tag">{{.}}</span>{{end}}
+    {{range .Evidence.Services}}<span class="tag sage">{{.Kind}}</span>{{end}}
+    {{if .Evidence.ExistingIaC}}<span class="tag amber">existing IaC</span>{{end}}
+  </div>
+  <table>
+    <tbody>
+      <tr><td>Services</td><td>{{if .Evidence.Services}}{{range .Evidence.Services}}{{.Name}}{{if .Port}}:{{.Port}}{{end}} {{end}}{{else}}—{{end}}</td></tr>
+      <tr><td>Datastores</td><td>{{if .Evidence.Datastores}}{{range .Evidence.Datastores}}{{.}} {{end}}{{else}}—{{end}}</td></tr>
+      <tr><td>Messaging</td><td>{{if .Evidence.Messaging}}{{range .Evidence.Messaging}}{{.}} {{end}}{{else}}—{{end}}</td></tr>
+      <tr><td>Third party</td><td>{{if .Evidence.ThirdParty}}{{range .Evidence.ThirdParty}}{{.}} {{end}}{{else}}—{{end}}</td></tr>
+      <tr><td>Config keys</td><td>{{len .Evidence.ConfigKeys}} → secrets manager</td></tr>
+      {{if .Evidence.ExistingIaC}}<tr><td>Existing IaC</td><td>{{range .Evidence.ExistingIaC}}{{.}} {{end}}</td></tr>{{end}}
+    </tbody>
+  </table>
+</div>
+{{end}}
+
+{{define "repositories_panel"}}
+{{if .Repos}}
+<div class="grid">{{range .Repos}}{{template "repo_card" .}}{{end}}</div>
+{{else}}
+<div class="panel"><p class="muted">No repositories connected yet. Connect one so the platform has something to analyse.</p></div>
+{{end}}
+<form class="panel inline-form" method="post" action="/projects/{{.Project.ID}}/repositories">
+  <label>Repository path on this machine
+    <input name="path" placeholder="{{.RepoPathPlaceholder}}" required>
+  </label>
+  <button class="btn primary">Connect repository</button>
+</form>
+<p class="mono-note">The prototype reads a local checkout. In the product this is a Git connection; the analysis is the same either way.</p>
+{{end}}
+
+{{define "analysis_panel"}}
+{{if .Repos}}
+{{range .Repos}}
+<div class="panel" style="margin-bottom:12px">
+  <h3 style="margin-top:0">{{.Name}}</h3>
+  <p class="mono-note">{{len .Evidence.Signals}} signals recorded from {{len .Evidence.Manifests}} manifest(s).</p>
+  <ul class="bullets">{{range .Evidence.Signals}}<li>{{.}}</li>{{end}}</ul>
+</div>
+{{end}}
+{{if .AIAdvice}}
+<div class="panel" style="margin-bottom:12px">
+  <div class="row between">
+    <h3 style="margin-top:0">AI reading of the evidence</h3>
+    {{if .AIAdviceMeta}}<span class="mono-note">{{.AIAdviceMeta.Model}} · {{.AIAdviceMeta.PromptTokens}} in + {{.AIAdviceMeta.CompletionTokens}} out tokens</span>{{end}}
+  </div>
+  {{if .AIAdvice.Notes}}<p style="margin:0 0 8px">{{.AIAdvice.Notes}}</p>{{end}}
+  <p class="mono-note" style="margin:0">Workload <strong>{{.AIAdvice.Workload}}</strong> · data class <strong>{{.AIAdvice.DataClass}}</strong>{{if .AIAdvice.Availability}} · availability <strong>{{.AIAdvice.Availability}}</strong>{{end}}</p>
+</div>
+{{end}}
+{{if not .AnalysisDone}}
+<form method="post" action="/projects/{{.Project.ID}}/steps" class="row">
+  <input type="hidden" name="step" value="analysis">
+  <button class="btn primary">Looks right — continue</button>
+</form>
+{{end}}
+{{else}}
+<div class="panel"><p class="muted">Nothing to analyse yet. Connect a repository first.</p></div>
+{{end}}
+{{end}}
+
+{{define "brief_panel"}}
+<form class="panel inline-form" method="post" action="/projects/{{.Project.ID}}/brief">
+  <div style="flex:1 1 100%">
+    <h3 style="margin:0 0 4px">Your constraints</h3>
+    <p class="mono-note" style="margin:0">What the code cannot tell us. Saving this asks for designs. Leaving a field blank means unknown, and the estimate is marked a ballpark.</p>
+  </div>
+  <label>Budget ($/month)
+    <input name="budget" type="number" min="0" placeholder="unknown" value="{{if .Project.BudgetUSDMonth}}{{.Project.BudgetUSDMonth}}{{end}}">
+  </label>
+  <label>Daily active users
+    <input name="daily_active_users" type="number" min="0" placeholder="unknown" value="{{if .Project.DailyActiveUsers}}{{.Project.DailyActiveUsers}}{{end}}">
+  </label>
+  <button class="btn primary">Save and generate designs</button>
+</form>
+{{end}}
+
+{{define "requirements_panel"}}
+{{template "brief_panel" .}}
+
+<form method="post" action="/projects/{{.Project.ID}}/answers" class="panel">
+  <h3 style="margin-top:0">Questions</h3>
+  <p class="mono-note">What the code cannot tell us. Answers are given to the model and shape the recommendation. Saving marks this step complete.</p>
+  {{if .Questions}}
+    {{range .Questions}}
+    <div class="qa">
+      <p class="qa-q">{{.Text}}</p>
+      <input type="hidden" name="question" value="{{.Text}}">
+      <input name="answer" value="{{.Answer}}" placeholder="Your answer">
+    </div>
+    {{end}}
+    <button class="btn primary">Save answers</button>
+  {{else}}
+    <p class="muted">No open questions — the analysis was enough.</p>
+  {{end}}
+</form>
+
+{{if .HasRequirements}}
+<div class="panel">
+  <h3 style="margin-top:0">Components</h3>
+  <table>
+    <thead><tr><th>Name</th><th>Repo</th><th>Kind</th></tr></thead>
+    <tbody>{{range .Requirements.Components}}<tr><td>{{.Name}}</td><td>{{.Repo}}</td><td>{{.Kind}}</td></tr>{{end}}</tbody>
+  </table>
+  <p class="mono-note" style="margin-top:12px">
+    Workload <strong>{{.Requirements.Workload}}</strong> ·
+    {{if .Requirements.PeakRPS}}peak {{.Requirements.PeakRPS}} rps{{else}}peak traffic unknown{{end}} ·
+    data class <strong>{{.Requirements.DataClass}}</strong>
+  </p>
+</div>
+{{end}}
+{{end}}
+
+{{define "ai_panel"}}
+<details class="panel rec-panel" open>
+  <summary>
+    <span class="rec-name">AI assessment</span>
+    {{if .AIAssessment}}<span class="mono-note rec-meta">{{.AIRecMeta.Model}} · {{.AIRecMeta.PromptTokens}} in + {{.AIRecMeta.CompletionTokens}} out tokens</span>{{end}}
+  </summary>
+
+  <div style="margin-top:10px">
+  {{if .AIAssessment}}
+    {{if .AIAssessment.RecommendedDesign}}<p><strong>Recommends design {{.AIAssessment.RecommendedDesign}}</strong>{{if .AIAssessment.Confidence}} · {{.AIAssessment.Confidence}} confidence{{end}}</p>{{end}}
+    {{if .AIAssessment.Rationale}}<p>{{.AIAssessment.Rationale}}</p>{{end}}
+    {{if .AIAssessment.Notes}}<p class="mono-note">{{.AIAssessment.Notes}}</p>{{end}}
+    {{if .AIAssessment.Risks}}<h3>Risks</h3><ul class="bullets">{{range .AIAssessment.Risks}}<li class="warn-line">{{.}}</li>{{end}}</ul>{{end}}
+    <form method="post" action="/projects/{{.Project.ID}}/ai"><button class="btn small">Re-run</button></form>
+  {{else if .AIEnabled}}
+    <p class="muted">No designs yet. The model reads the evidence, the brief and your answers, then designs options for this application specifically — there are no built-in templates.</p>
+    <form method="post" action="/projects/{{.Project.ID}}/ai"><button class="btn small primary">Generate designs</button></form>
+  {{else}}
+    <p class="muted">AI is off, so designs come from a built-in tier policy rather than your application. Set <code>AI_ENABLED=true</code> and <code>AI_API_KEY</code> to have the model propose them instead.</p>
+  {{end}}
+  </div>
+</details>
+{{end}}
+
+{{define "designs_panel"}}
+{{if or .AIAssessment .AIEnabled}}{{template "ai_panel" .}}{{end}}
+
+{{if .Designs}}
+<div class="panel">
+  <div class="row between">
+    <p class="eyebrow" style="margin:0">Recommendations</p>
+    {{if .AIRecommended}}<span class="mono-note">★ = the model's pick</span>{{end}}
+  </div>
+  <p class="mono-note" style="margin:2px 0 12px">Pick one. Selecting a design opens its architecture, cost and tradeoffs. Infra code is generated after you choose.</p>
+  <div class="design-layout">
+    <nav class="design-nav" data-design-tabs>
+      {{range .Designs}}
+      <a class="design-nav-item {{if eq .Design.ID $.DesignTab}}active{{end}}" data-design-tab="{{.Design.ID}}" href="{{$.DesignLinkPrefix}}{{.Design.ID}}">
+        <span class="nav-design-text">
+          <span class="nav-design-name">Design {{.Design.ID}} · {{.Design.Name}}{{if eq .Design.ID $.AIRecommended}} ★{{end}}</span>
+          <span class="nav-design-meta">${{printf "%.0f" .Design.Cost.TotalUSDMonth}}/mo{{if .Design.Cost.Ballpark}} (ballpark){{end}}</span>
+        </span>
+      </a>
+      {{end}}
+    </nav>
+    <div class="design-body">
+      {{range .Designs}}
+      <section class="design-panel" data-design-panel="{{.Design.ID}}" {{if ne .Design.ID $.DesignTab}}hidden{{end}}>
+        {{template "recommendation_panel" .}}
+      </section>
+      {{end}}
+    </div>
+  </div>
+</div>
+{{else}}
+<div class="panel"><p class="muted">No designs yet.</p></div>
+{{end}}
+{{end}}
+
+{{define "recommendation_panel"}}
+<details class="panel rec-panel" open>
+  <summary>
+    <span class="rec-name">Design {{.Design.ID}} · {{.Design.Name}}</span>
+    <span class="mono-note rec-meta">${{printf "%.0f" .Design.Cost.TotalUSDMonth}}/mo{{if .Design.Cost.Ballpark}} (ballpark){{end}} · {{len .Design.Resources}} resources</span>
+  </summary>
+  <p class="mono-note" style="margin:10px 0 4px">{{.Design.Summary}}</p>
+
+  <div class="rec-block">
+    <h3>Architecture</h3>
+    <p class="mono-note" style="margin-bottom:8px">Click a component for its detail. <span class="dot ok"></span> healthy · <span class="dot error"></span> failing</p>
+    <div class="diagram" data-resources="{{.ResourceJSON}}">{{.Diagram}}</div>
+  </div>
+
+  <div class="rec-block">
+    <h3>Cost</h3>
+    <div class="panel">
+      <table>
+        <tbody>
+          {{range .Design.Cost.Lines}}<tr><td>{{.Label}}</td><td class="num">${{printf "%.0f" .Amount}}</td></tr>{{end}}
+          <tr><td><strong>Total</strong></td><td class="num"><strong>${{printf "%.0f" .Design.Cost.TotalUSDMonth}}</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="mono-note" style="margin-top:10px">Sized {{if .Design.Size}}{{.Design.Size}}{{else}}small{{end}}, one region.{{if .Design.Cost.Ballpark}} Ballpark — set daily active users for a sized estimate.{{end}}</p>
+    </div>
+  </div>
+
+  <div class="rec-block">
+    <h3>Tradeoffs</h3>
+    <div class="panel">
+      <ul class="bullets">{{range .Design.Pros}}<li class="ok-line">{{.}}</li>{{end}}</ul>
+      <ul class="bullets">{{range .Design.Cons}}<li class="warn-line">{{.}}</li>{{end}}</ul>
+      {{if .Design.LockIn}}<h3>Lock-in</h3><ul class="bullets">{{range .Design.LockIn}}<li class="warn-line">{{.}}</li>{{end}}</ul>{{end}}
+      {{if .Design.Assumptions}}<h3>Assumes</h3><ul class="bullets">{{range .Design.Assumptions}}<li>{{.}}</li>{{end}}</ul>{{end}}
+    </div>
+  </div>
+
+  <form method="post" action="/projects/{{.ProjectID}}/design" style="margin-top:14px">
+    <input type="hidden" name="code" value="{{.Design.ID}}">
+    <button class="btn primary" {{if .Selected}}disabled{{end}}>{{if .Selected}}Selected{{else}}Use this design{{end}}</button>
+  </form>
+</details>
+{{end}}
+
+{{define "monitoring_panel"}}
+<div class="cols">
+  <div class="panel">
+    <h2 style="margin-top:0">Signals</h2>
+    <ul class="bullets">{{range .Signals}}<li class="{{.Level}}-line">{{.Text}}</li>{{end}}</ul>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0">Active design</h2>
+    {{with .SelectedDesign}}
+      <p><strong>{{.Design.ID}} · {{.Design.Name}}</strong></p>
+      <div class="row tags" style="margin-bottom:10px">
+        <span class="tag burgundy">{{.Design.Provider}}</span>
+        <span class="tag">{{.Design.Region}}</span>
+        <span class="tag">${{printf "%.0f" .Design.Cost.TotalUSDMonth}} / mo</span>
+        <span class="tag">{{len .Design.Resources}} resources</span>
+      </div>
+      <p class="mono-note">{{.Design.Summary}}</p>
+      {{if .Design.Cost.Ballpark}}<p class="mono-note">Cost is a ballpark — set daily active users in the brief for a sized figure.</p>{{end}}
+    {{else}}
+      <p class="muted">No design selected.</p>
+    {{end}}
+  </div>
+</div>
+
+{{with .SelectedDesign}}
+<div class="panel" style="margin-top:16px" data-resources="{{$.ResourceJSON}}">
+  <h3 style="margin-top:0">Resources</h3>
+  <p class="mono-note" style="margin-bottom:8px">Click a row for detail.</p>
+  <table>
+    <thead><tr><th></th><th>Resource</th><th>Capability</th><th class="num">$/mo</th></tr></thead>
+    <tbody>
+      {{range $.Resources}}
+      <tr data-resource="{{.ID}}">
+        <td><span class="dot {{if .Status}}{{.Status}}{{else}}unknown{{end}}" title="{{.Status}}"></span></td>
+        <td>{{.Label}}</td>
+        <td class="mono-note">{{.Service}}{{if .Provider}} · {{.Provider}}{{end}}</td>
+        <td class="num">${{printf "%.0f" .Price}}</td>
+      </tr>
+      {{end}}
+      <tr><td></td><td><strong>Total</strong></td><td></td><td class="num"><strong>${{printf "%.0f" $.ResourceTotal}}</strong></td></tr>
+    </tbody>
+  </table>
+  {{if $.Ballpark}}<p class="mono-note" style="margin-top:10px">Ballpark figures — set daily active users in the brief for a sized estimate.</p>{{end}}
+</div>
+
+<div class="panel" style="margin-top:16px">
+  <h3 style="margin-top:0">Architecture</h3>
+  <p class="mono-note" style="margin-bottom:8px">Click a component for detail. <span class="dot ok"></span> healthy · <span class="dot error"></span> failing</p>
+  <div class="diagram" data-resources="{{$.ResourceJSON}}">{{.Diagram}}</div>
+  <p class="mono-note">Portable by design: the same application description maps onto either cloud, so where a provider fits better, the architecture moves without a rewrite. Secrets stay in the provider's own secret manager; the platform never persists them.</p>
+</div>
+{{end}}
+{{end}}
+
+{{define "iac_panel"}}
+{{if .SelectedDesign}}
+<div class="panel">
+  <div class="row between">
+    <h2 style="margin:0">Infra code · design {{.SelectedDesign.Design.ID}} · {{.SelectedDesign.Design.Name}}</h2>
+    <span class="mono-note">${{printf "%.0f" .SelectedDesign.Design.Cost.TotalUSDMonth}}/mo{{if .SelectedDesign.Design.Cost.Ballpark}} (ballpark){{end}}</span>
+  </div>
+  <p class="mono-note">Generated and parse-checked. Press Edit to change it — the edited version is what is stored and applied.</p>
+  {{template "code_editor" .}}
+</div>
+
+<div class="panel" style="margin-top:16px">
+  <h3 style="margin-top:0">Deploy steps</h3>
+  <p class="mono-note">Open a step for its commands. Ticks persist until the code changes.</p>
+  {{template "checklist" .}}
+</div>
+{{else}}
+<div class="panel"><p class="muted">No design selected yet — generate designs first.</p></div>
+{{end}}
+{{end}}
+
+{{define "deploy_panel"}}
+{{if .SelectedDesign}}
+<p class="mono-note">Design {{.SelectedDesign.Design.ID}} · {{.SelectedDesign.Design.Name}}. Roughly ${{printf "%.0f" .SelectedDesign.Design.Cost.TotalUSDMonth}}/month{{if .Ballpark}} — a ballpark, set daily active users for a sized figure{{end}}.</p>
+
+<h3>Infra code</h3>
+{{template "code_editor" .}}
+
+<h3>Deploy steps</h3>
+<p class="mono-note">Run these in order, ticking each as you finish it. Every stage ends with a check. Ticking saves in place; changing the code resets them.</p>
+{{template "checklist" .}}
+{{else}}
+<div class="panel"><p class="muted">Select a design first — the infra code and the deploy commands both come from it.</p></div>
+{{end}}
+{{end}}
+
+{{define "code_editor"}}
+{{with .SelectedDesign}}
+<form method="post" action="/projects/{{$.Project.ID}}/iac{{if not $.Discovery}}?tab=iac{{end}}" data-code-edit>
+  <pre class="code-view" data-code-view>{{.Terraform}}</pre>
+  <textarea name="iac" class="code" rows="24" spellcheck="false" data-code-input hidden>{{.Terraform}}</textarea>
+  <div class="row" style="margin-top:10px">
+    <button type="button" class="btn small" data-code-edit-btn>Edit</button>
+    <button type="submit" class="btn primary small" data-code-save hidden>Save changes</button>
+    <button type="button" class="btn small" data-code-cancel hidden>Cancel</button>
+    <span class="mono-note">Editing the code resets the deploy steps below.</span>
+  </div>
+</form>
+{{end}}
+{{end}}
+
+{{define "checklist"}}
+<form method="post" action="/projects/{{.Project.ID}}/checklist{{if not .Discovery}}?tab=iac{{end}}" data-checklist>
+  <div class="panel">
+    {{range .DeploySteps}}
+    <div class="deploy-step">
+      <label class="check">
+        <input type="checkbox" name="done" value="{{.Order}}" {{if .Done}}checked{{end}}>
+        <span><strong>{{.Order}}. {{.Title}}</strong></span>
+      </label>
+      <details>
+        <summary>Commands &amp; verification</summary>
+        <p class="mono-note">{{.Purpose}}</p>
+        <pre>{{range .Commands}}$ {{.}}
+{{end}}</pre>
+        {{if .Verify}}<p class="mono-note">Verify</p>
+        <pre>{{range .Verify}}$ {{.}}
+{{end}}</pre>
+        <p class="mono-note">Expected: {{.Expect}}</p>{{end}}
+        <details><summary>Rollback</summary><pre>$ {{.Rollback}}</pre></details>
+      </details>
+    </div>
+    {{end}}
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button class="btn">Save checklist</button>
+    <span class="mono-note" data-checklist-progress>{{.ChecklistProgress}}</span>
+  </div>
+</form>
+{{end}}

@@ -1,0 +1,35 @@
+# Local demo stack. `docker compose up` then open http://localhost:8080
+#
+# These are the prototype's own services, not the customer's infrastructure. The
+# product's job is to generate infrastructure for someone else; this file only has
+# to get the demo running on a laptop.
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      # Fixture repositories, mounted read-only on purpose: the product reads code
+      # and never writes to it, and the demo should show that. Mount your own
+      # checkouts here and set REPOS_DIR to analyse them instead.
+      - ./testdata:/repos:ro
+      # SQLite lives on a named volume so a demo project survives restarts.
+      - archdata:/data
+    environment:
+      REPOS_DIR: /repos
+      DB_PATH: /data/architectureos.db
+      PROJECT_NAME: demo
+      TARGET_PROVIDER: aws
+      TARGET_REGION: eu-west-1
+
+  # Later, when RAG arrives: Python joins behind a JSON contract, off the critical
+  # path, so the demo still runs when it is unavailable (docs/MVP_Plan.md §5).
+  #
+  # rag:
+  #   build: ./rag
+  #   profiles: ["rag"]
+  #   environment:
+  #     PORT: "8001"
+
+volumes:
+  archdata:

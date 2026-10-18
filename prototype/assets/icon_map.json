@@ -1,0 +1,327 @@
+{
+  "version": 2,
+  "base": "icons",
+  "baseNote": "Root prefix for the embedded icon files and for the /icons/ HTTP path. The files live at prototype/assets/icons.",
+  "providers": ["aws", "gcp", "azure"],
+  "layers": ["edge", "compute", "data", "messaging", "platform", "external"],
+
+  "conventions": {
+    "vocabulary": "Keys and `label` are provider-neutral on purpose. A diagram node shows `label` as its primary name and `providers[<provider>].name` as subtext, so the same design reads correctly whichever cloud it is rendered for.",
+    "missingIcon": "When `icon` is null there is no icon for that service in this set. Render the node as a plain bordered box using `label` as its text. Never substitute a different service's icon.",
+    "provisionalIcon": "`provisionalIcon: true` means the icon is a category-level stand-in, not the specific service (currently only affects GCP). It is accurate enough to look complete in a demo but should be set to null, or replaced, once the per-service icon is available.",
+    "layer": "Drives diagram layout (edge -> compute -> data -> messaging -> platform) and deploy-runbook ordering. Both use the same value, so ordering is defined once."
+  },
+
+  "todo": [
+    "Download the per-product GCP icon set and replace every provisional gcp icon.",
+    "Replace provisional GCP icons with null if a category icon for a specific service reads as misleading.",
+    "Source a generic client/user icon, or confirm plain labelled boxes are preferred for external.client.",
+    "Source an on-premise / existing-estate icon for external.on_prem.",
+    "Confirm the provider service names below match current product naming before they appear in a demo."
+  ],
+
+  "icons": {
+    "edge.load_balancer": {
+      "label": "Load balancer",
+      "layer": "edge",
+      "providers": {
+        "aws": { "icon": "aws/Networking-Content-Delivery/Elastic-Load-Balancing.svg", "name": "ELB" },
+        "gcp": { "icon": "gcp/Networking/SVG/Networking-512-color-rgb.svg", "name": "Cloud Load Balancing", "provisionalIcon": true },
+        "azure": { "icon": "azure/networking/10062-icon-service-Load-Balancers.svg", "name": "Load Balancer" }
+      }
+    },
+    "edge.cdn": {
+      "label": "CDN",
+      "layer": "edge",
+      "providers": {
+        "aws": { "icon": "aws/Networking-Content-Delivery/CloudFront.svg", "name": "CloudFront" },
+        "gcp": { "icon": "gcp/Networking/SVG/Networking-512-color-rgb.svg", "name": "Cloud CDN", "provisionalIcon": true },
+        "azure": { "icon": "azure/web/10073-icon-service-Front-Door-and-CDN-Profiles.svg", "name": "Front Door" }
+      }
+    },
+    "edge.dns": {
+      "label": "DNS",
+      "layer": "edge",
+      "providers": {
+        "aws": { "icon": "aws/Networking-Content-Delivery/Route-53.svg", "name": "Route 53" },
+        "gcp": { "icon": "gcp/Networking/SVG/Networking-512-color-rgb.svg", "name": "Cloud DNS", "provisionalIcon": true },
+        "azure": { "icon": "azure/networking/10064-icon-service-DNS-Zones.svg", "name": "Azure DNS" }
+      }
+    },
+    "edge.api_gateway": {
+      "label": "API gateway",
+      "layer": "edge",
+      "providers": {
+        "aws": { "icon": "aws/App-Integration/API-Gateway.svg", "name": "API Gateway" },
+        "gcp": { "icon": "gcp/Networking/SVG/Networking-512-color-rgb.svg", "name": "API Gateway", "provisionalIcon": true },
+        "azure": { "icon": "azure/integration/10042-icon-service-API-Management-Services.svg", "name": "API Management" }
+      }
+    },
+    "edge.waf": {
+      "label": "Web application firewall",
+      "layer": "edge",
+      "providers": {
+        "aws": { "icon": "aws/Security-Identity-Compliance/WAF.svg", "name": "AWS WAF" },
+        "gcp": { "icon": "gcp/Security Identity/SVG/SecurityIdentity-512-color.svg", "name": "Cloud Armor", "provisionalIcon": true },
+        "azure": { "icon": "azure/networking/10362-icon-service-Web-Application-Firewall-Policies(WAF).svg", "name": "WAF" }
+      }
+    },
+    "edge.nat_gateway": {
+      "label": "NAT gateway",
+      "layer": "edge",
+      "providers": {
+        "aws": { "icon": null, "name": "NAT Gateway" },
+        "gcp": { "icon": "gcp/Networking/SVG/Networking-512-color-rgb.svg", "name": "Cloud NAT", "provisionalIcon": true },
+        "azure": { "icon": null, "name": "NAT Gateway" }
+      }
+    },
+
+    "compute.container_service": {
+      "label": "Managed container service",
+      "layer": "compute",
+      "providers": {
+        "aws": { "icon": "aws/Containers/Elastic-Container-Service.svg", "name": "ECS" },
+        "gcp": { "icon": "gcp/Compute/SVG/Compute-512-color.svg", "name": "Cloud Run", "provisionalIcon": true },
+        "azure": { "icon": "azure/other/02989-icon-service-Container-Apps-Environments.svg", "name": "Container Apps" }
+      }
+    },
+    "compute.kubernetes": {
+      "label": "Managed Kubernetes",
+      "layer": "compute",
+      "providers": {
+        "aws": { "icon": "aws/Containers/Elastic-Kubernetes-Service.svg", "name": "EKS" },
+        "gcp": { "icon": "gcp/Containers/SVG/Containers-512-color.svg", "name": "GKE", "provisionalIcon": true },
+        "azure": { "icon": "azure/containers/10023-icon-service-Kubernetes-Services.svg", "name": "AKS" }
+      }
+    },
+    "compute.vm": {
+      "label": "Virtual machine",
+      "layer": "compute",
+      "providers": {
+        "aws": { "icon": "aws/Compute/EC2.svg", "name": "EC2" },
+        "gcp": { "icon": "gcp/Compute/SVG/Compute-512-color.svg", "name": "Compute Engine", "provisionalIcon": true },
+        "azure": { "icon": "azure/compute/10021-icon-service-Virtual-Machine.svg", "name": "Virtual Machines" }
+      }
+    },
+    "compute.serverless": {
+      "label": "Serverless function",
+      "layer": "compute",
+      "providers": {
+        "aws": { "icon": "aws/Compute/Lambda.svg", "name": "Lambda" },
+        "gcp": { "icon": "gcp/Serverless Computing/SVG/ServerlessComputing-512-color.svg", "name": "Cloud Functions", "provisionalIcon": true },
+        "azure": { "icon": "azure/compute/10029-icon-service-Function-Apps.svg", "name": "Functions" }
+      }
+    },
+    "compute.batch": {
+      "label": "Batch compute",
+      "layer": "compute",
+      "providers": {
+        "aws": { "icon": "aws/Compute/Batch.svg", "name": "AWS Batch" },
+        "gcp": { "icon": "gcp/Compute/SVG/Compute-512-color.svg", "name": "Batch", "provisionalIcon": true },
+        "azure": { "icon": "azure/compute/10031-icon-service-Batch-Accounts.svg", "name": "Azure Batch" }
+      }
+    },
+    "compute.registry": {
+      "label": "Container registry",
+      "layer": "compute",
+      "providers": {
+        "aws": { "icon": "aws/Containers/Elastic-Container-Registry.svg", "name": "ECR" },
+        "gcp": { "icon": "gcp/Developer Tools/SVG/Developer_Tools-512-color.svg", "name": "Artifact Registry", "provisionalIcon": true },
+        "azure": { "icon": "azure/containers/10105-icon-service-Container-Registries.svg", "name": "Container Registry" }
+      }
+    },
+
+    "data.relational_postgres": {
+      "label": "Managed PostgreSQL",
+      "layer": "data",
+      "providers": {
+        "aws": { "icon": "aws/Database/RDS.svg", "name": "RDS for PostgreSQL" },
+        "gcp": { "icon": "gcp/Databases/SVG/Databases-512-color.svg", "name": "Cloud SQL", "provisionalIcon": true },
+        "azure": { "icon": "azure/databases/10131-icon-service-Azure-Database-PostgreSQL-Server.svg", "name": "Database for PostgreSQL" }
+      }
+    },
+    "data.relational_mysql": {
+      "label": "Managed MySQL",
+      "layer": "data",
+      "providers": {
+        "aws": { "icon": "aws/Database/Aurora.svg", "name": "Aurora MySQL" },
+        "gcp": { "icon": "gcp/Databases/SVG/Databases-512-color.svg", "name": "Cloud SQL", "provisionalIcon": true },
+        "azure": { "icon": "azure/databases/10122-icon-service-Azure-Database-MySQL-Server.svg", "name": "Database for MySQL" }
+      }
+    },
+    "data.document": {
+      "label": "Document database",
+      "layer": "data",
+      "providers": {
+        "aws": { "icon": "aws/Database/DynamoDB.svg", "name": "DynamoDB" },
+        "gcp": { "icon": "gcp/Databases/SVG/Databases-512-color.svg", "name": "Firestore", "provisionalIcon": true },
+        "azure": { "icon": "azure/databases/10121-icon-service-Azure-Cosmos-DB.svg", "name": "Cosmos DB" }
+      }
+    },
+    "data.cache": {
+      "label": "Managed cache",
+      "layer": "data",
+      "providers": {
+        "aws": { "icon": "aws/Database/ElastiCache.svg", "name": "ElastiCache" },
+        "gcp": { "icon": "gcp/Databases/SVG/Databases-512-color.svg", "name": "Memorystore", "provisionalIcon": true },
+        "azure": { "icon": "azure/databases/10137-icon-service-Cache-Redis.svg", "name": "Cache for Redis" }
+      }
+    },
+    "data.object_storage": {
+      "label": "Object storage",
+      "layer": "data",
+      "providers": {
+        "aws": { "icon": "aws/Storage/Simple-Storage-Service.svg", "name": "S3" },
+        "gcp": { "icon": "gcp/Storage/SVG/Storage-512-color.svg", "name": "Cloud Storage", "provisionalIcon": true },
+        "azure": { "icon": "azure/storage/10086-icon-service-Storage-Accounts.svg", "name": "Blob Storage" }
+      }
+    },
+    "data.warehouse": {
+      "label": "Data warehouse",
+      "layer": "data",
+      "providers": {
+        "aws": { "icon": "aws/Analytics/Redshift.svg", "name": "Redshift" },
+        "gcp": { "icon": "gcp/Data Analytics/SVG/DataAnalytics-512-color.svg", "name": "BigQuery", "provisionalIcon": true },
+        "azure": { "icon": "azure/analytics/00606-icon-service-Azure-Synapse-Analytics.svg", "name": "Synapse Analytics" }
+      }
+    },
+    "data.streaming": {
+      "label": "Streaming ingest",
+      "layer": "data",
+      "providers": {
+        "aws": { "icon": "aws/Analytics/Kinesis.svg", "name": "Kinesis" },
+        "gcp": { "icon": "gcp/Data Analytics/SVG/DataAnalytics-512-color.svg", "name": "Pub/Sub", "provisionalIcon": true },
+        "azure": { "icon": "azure/analytics/00039-icon-service-Event-Hubs.svg", "name": "Event Hubs" }
+      }
+    },
+    "data.search": {
+      "label": "Search index",
+      "layer": "data",
+      "providers": {
+        "aws": { "icon": "aws/Analytics/OpenSearch-Service.svg", "name": "OpenSearch Service" },
+        "gcp": { "icon": "gcp/Data Analytics/SVG/DataAnalytics-512-color.svg", "name": "Vertex AI Search", "provisionalIcon": true },
+        "azure": { "icon": null, "name": "Azure AI Search" }
+      }
+    },
+
+    "messaging.queue": {
+      "label": "Queue",
+      "layer": "messaging",
+      "providers": {
+        "aws": { "icon": "aws/App-Integration/Simple-Queue-Service.svg", "name": "SQS" },
+        "gcp": { "icon": "gcp/Integration Services/SVG/IntegrationServices-512-color.svg", "name": "Cloud Tasks", "provisionalIcon": true },
+        "azure": { "icon": "azure/integration/10836-icon-service-Azure-Service-Bus.svg", "name": "Service Bus" }
+      }
+    },
+    "messaging.pubsub": {
+      "label": "Pub/sub topic",
+      "layer": "messaging",
+      "providers": {
+        "aws": { "icon": "aws/App-Integration/Simple-Notification-Service.svg", "name": "SNS" },
+        "gcp": { "icon": "gcp/Integration Services/SVG/IntegrationServices-512-color.svg", "name": "Pub/Sub", "provisionalIcon": true },
+        "azure": { "icon": "azure/integration/10206-icon-service-Event-Grid-Topics.svg", "name": "Event Grid Topics" }
+      }
+    },
+    "messaging.event_bus": {
+      "label": "Event bus",
+      "layer": "messaging",
+      "providers": {
+        "aws": { "icon": "aws/App-Integration/EventBridge.svg", "name": "EventBridge" },
+        "gcp": { "icon": "gcp/Integration Services/SVG/IntegrationServices-512-color.svg", "name": "Eventarc", "provisionalIcon": true },
+        "azure": { "icon": "azure/integration/10215-icon-service-Event-Grid-Domains.svg", "name": "Event Grid Domains" }
+      }
+    },
+
+    "platform.secrets": {
+      "label": "Secrets manager",
+      "layer": "platform",
+      "providers": {
+        "aws": { "icon": "aws/Security-Identity-Compliance/Secrets-Manager.svg", "name": "Secrets Manager" },
+        "gcp": { "icon": "gcp/Security Identity/SVG/SecurityIdentity-512-color.svg", "name": "Secret Manager", "provisionalIcon": true },
+        "azure": { "icon": "azure/security/10245-icon-service-Key-Vaults.svg", "name": "Key Vault" }
+      }
+    },
+    "platform.kms": {
+      "label": "Key management",
+      "layer": "platform",
+      "providers": {
+        "aws": { "icon": "aws/Security-Identity-Compliance/Key-Management-Service.svg", "name": "KMS" },
+        "gcp": { "icon": "gcp/Security Identity/SVG/SecurityIdentity-512-color.svg", "name": "Cloud KMS", "provisionalIcon": true },
+        "azure": { "icon": "azure/security/10245-icon-service-Key-Vaults.svg", "name": "Key Vault" }
+      }
+    },
+    "platform.iam": {
+      "label": "Identity and access",
+      "layer": "platform",
+      "providers": {
+        "aws": { "icon": "aws/Security-Identity-Compliance/Identity-and-Access-Management.svg", "name": "IAM" },
+        "gcp": { "icon": "gcp/Security Identity/SVG/SecurityIdentity-512-color.svg", "name": "Cloud IAM", "provisionalIcon": true },
+        "azure": { "icon": "azure/identity/10227-icon-service-Entra-Managed-Identities.svg", "name": "Entra ID" }
+      }
+    },
+    "platform.monitoring": {
+      "label": "Monitoring",
+      "layer": "platform",
+      "providers": {
+        "aws": { "icon": "aws/Management-Governance/CloudWatch.svg", "name": "CloudWatch" },
+        "gcp": { "icon": "gcp/Observability/SVG/Observability-512-color.svg", "name": "Cloud Monitoring", "provisionalIcon": true },
+        "azure": { "icon": "azure/monitor/00001-icon-service-Monitor.svg", "name": "Azure Monitor" }
+      }
+    },
+    "platform.logging": {
+      "label": "Log aggregation",
+      "layer": "platform",
+      "providers": {
+        "aws": { "icon": "aws/Management-Governance/CloudWatch.svg", "name": "CloudWatch Logs" },
+        "gcp": { "icon": "gcp/Observability/SVG/Observability-512-color.svg", "name": "Cloud Logging", "provisionalIcon": true },
+        "azure": { "icon": "azure/monitor/00009-icon-service-Log-Analytics-Workspaces.svg", "name": "Log Analytics" }
+      }
+    },
+    "platform.cicd": {
+      "label": "CI/CD pipeline",
+      "layer": "platform",
+      "providers": {
+        "aws": { "icon": "aws/Developer-Tools/CodePipeline.svg", "name": "CodePipeline" },
+        "gcp": { "icon": "gcp/DevOps/SVG/DevOps-512-color.svg", "name": "Cloud Build", "provisionalIcon": true },
+        "azure": { "icon": "azure/devops/10261-icon-service-Azure-DevOps.svg", "name": "Azure DevOps" }
+      }
+    },
+    "platform.network": {
+      "label": "Network boundary",
+      "layer": "platform",
+      "providers": {
+        "aws": { "icon": "aws/Networking-Content-Delivery/Virtual-Private-Cloud.svg", "name": "VPC" },
+        "gcp": { "icon": "gcp/Networking/SVG/Networking-512-color-rgb.svg", "name": "VPC", "provisionalIcon": true },
+        "azure": { "icon": "azure/networking/10061-icon-service-Virtual-Networks.svg", "name": "Virtual Network" }
+      }
+    },
+
+    "external.client": {
+      "label": "Client",
+      "layer": "external",
+      "providers": {
+        "aws": { "icon": null, "name": null },
+        "gcp": { "icon": null, "name": null },
+        "azure": { "icon": null, "name": null }
+      }
+    },
+    "external.third_party": {
+      "label": "Third-party service",
+      "layer": "external",
+      "providers": {
+        "aws": { "icon": null, "name": null },
+        "gcp": { "icon": null, "name": null },
+        "azure": { "icon": null, "name": null }
+      }
+    },
+    "external.on_prem": {
+      "label": "Existing estate",
+      "layer": "external",
+      "providers": {
+        "aws": { "icon": null, "name": null },
+        "gcp": { "icon": null, "name": null },
+        "azure": { "icon": null, "name": null }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+.gopath
+.gocache
+out
+repos
+data
+*.db
+*.db-shm
+*.db-wal
+
+.git
+.gitignore
+*.md

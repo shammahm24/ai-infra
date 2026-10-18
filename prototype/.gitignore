@@ -1,0 +1,16 @@
+# Artifacts written by `go run . -render ./out`
+/out/
+
+# Repositories mounted for analysis. Real checkouts must never be committed.
+/repos/
+
+# Local SQLite database (stage 2)
+/data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Build caches, kept local so the toolchain does not depend on the host cache
+/.gopath/
+/.gocache/

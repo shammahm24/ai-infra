@@ -1,0 +1,118 @@
+{{define "content"}}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">Project</p>
+    <h1>{{.Project.Name}}</h1>
+  </div>
+  <div class="row">
+    {{if .Discovery}}<span class="badge info">Designing</span>{{else}}<span class="badge ok">Live</span>{{end}}
+    <span class="muted">{{len .Repos}} {{plural (len .Repos) "repository" "repositories"}}</span>
+  </div>
+</header>
+
+{{if .Err}}<div class="flash err">{{.Err}}</div>{{end}}
+{{if .Notice}}<div class="flash notice">{{.Notice}}</div>{{end}}
+{{if .AIDesignError}}<div class="flash err"><strong>Designs could not be generated.</strong> {{.AIDesignError}}</div>{{end}}
+
+{{if .Discovery}}
+<p class="lede">Connect repositories, review the analysis, answer the questions, set your constraints, then pick a design. Run the deploy steps, and Build unlocks.</p>
+
+<ol class="steps">
+  <li class="step {{if .ReposDone}}done{{end}}">
+    <details {{if not .ReposDone}}open{{end}}>
+      <summary>
+        <span class="tick">{{if .ReposDone}}✓{{else}}1{{end}}</span>
+        <span class="step-title">Connect repositories</span>
+        <span class="step-note">{{len .Repos}} connected</span>
+      </summary>
+      <div class="step-body">{{template "repositories_panel" .}}</div>
+    </details>
+  </li>
+
+  <li class="step {{if .AnalysisDone}}done{{end}}">
+    <details {{if not .AnalysisDone}}open{{end}}>
+      <summary>
+        <span class="tick">{{if .AnalysisDone}}✓{{else}}2{{end}}</span>
+        <span class="step-title">Analysis</span>
+        <span class="step-note">read the analysis</span>
+      </summary>
+      <div class="step-body">{{template "analysis_panel" .}}</div>
+    </details>
+  </li>
+
+  <li class="step {{if .RequirementsDone}}done{{end}}">
+    <details {{if not .RequirementsDone}}open{{end}}>
+      <summary>
+        <span class="tick">{{if .RequirementsDone}}✓{{else}}3{{end}}</span>
+        <span class="step-title">Requirements</span>
+        <span class="step-note">answer the questions</span>
+      </summary>
+      <div class="step-body">{{template "requirements_panel" .}}</div>
+    </details>
+  </li>
+
+  <li class="step {{if .DesignDone}}done{{end}}">
+    <details {{if not .DesignDone}}open{{end}}>
+      <summary>
+        <span class="tick">{{if .DesignDone}}✓{{else}}4{{end}}</span>
+        <span class="step-title">Choose a design</span>
+        <span class="step-note">{{if .Designs}}{{len .Designs}} recommendations{{else}}designs generate from your brief{{end}}</span>
+      </summary>
+      <div class="step-body">{{template "designs_panel" .}}</div>
+    </details>
+  </li>
+
+  <li class="step {{if .ChecklistDone}}done{{end}}">
+    <details {{if and .DesignDone (not .ChecklistDone)}}open{{end}}>
+      <summary>
+        <span class="tick">{{if .ChecklistDone}}✓{{else}}5{{end}}</span>
+        <span class="step-title">Run the deployment</span>
+        <span class="step-note">{{if .DesignDone}}{{.ChecklistProgress}}{{else}}select a design first{{end}}</span>
+      </summary>
+      <div class="step-body">{{template "deploy_panel" .}}</div>
+    </details>
+  </li>
+</ol>
+
+<div class="panel build-bar">
+  <div>
+    <strong>Ready to build</strong>
+    <p class="muted" style="margin:0">
+      {{if .ReadyToBuild}}Everything is in place. Building starts implementation and unlocks monitoring.
+      {{else if not .DesignDone}}Select a design above to enable the build.
+      {{else}}Tick every deploy step above to enable the build ({{.ChecklistProgress}}).{{end}}
+    </p>
+  </div>
+  <form method="post" action="/projects/{{.Project.ID}}/build">
+    <button class="btn primary" {{if not .ReadyToBuild}}disabled{{end}}>Build infrastructure</button>
+  </form>
+</div>
+
+{{else}}
+
+<nav class="tabs">
+  {{range .Tabs}}<a class="tab {{if eq $.Tab .Key}}active{{end}}" href="/projects/{{$.Project.ID}}?tab={{.Key}}">{{.Label}}</a>{{end}}
+</nav>
+
+<section class="tab-body">
+  {{if eq .Tab "monitoring"}}{{template "monitoring_panel" .}}{{end}}
+  {{if eq .Tab "iac"}}{{template "iac_panel" .}}{{end}}
+  {{if eq .Tab "repositories"}}{{template "repositories_panel" .}}{{end}}
+  {{if eq .Tab "analysis"}}{{template "requirements_panel" .}}{{template "analysis_panel" .}}{{end}}
+  {{if eq .Tab "designs"}}{{template "designs_panel" .}}{{end}}
+</section>
+
+{{end}}
+
+<div class="panel danger" style="margin-top:32px">
+  <h3 style="margin-top:0">Delete project</h3>
+  <p class="muted">This removes the project and everything attached to it — repositories, analysis, designs and generated artifacts. Type <code>delete</code> to confirm.</p>
+  <form method="post" action="/projects/{{.Project.ID}}/delete" class="inline-form">
+    <label>Confirmation
+      <input name="confirm" placeholder="delete" autocomplete="off" required>
+    </label>
+    <button class="btn danger">Delete project</button>
+  </form>
+</div>
+
+{{end}}

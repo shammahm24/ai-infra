@@ -1,0 +1,36 @@
+{{define "content"}}
+<header class="page-head">
+  <div>
+    <p class="eyebrow">ArchitectureOS</p>
+    <h1>Projects</h1>
+  </div>
+  <p class="muted">{{len .Projects}} project(s)</p>
+</header>
+
+<p class="lede">Design, build and follow cloud infrastructure from one place. Start a project, connect its repositories, pick a design, and monitor it once it is live.</p>
+
+{{if .Err}}<div class="flash err">{{.Err}}</div>{{end}}
+{{if .Notice}}<div class="flash notice">{{.Notice}}</div>{{end}}
+
+<form class="new-project" method="post" action="/projects">
+  <input name="name" placeholder="New project name" required>
+  <button class="btn primary">Create project</button>
+</form>
+
+{{if .Projects}}
+<section class="project-list">
+  {{range .Projects}}
+  <a class="panel project-card" href="/projects/{{.Project.ID}}">
+    <div class="row between">
+      <span class="name">{{.Project.Name}}</span>
+      <span class="badge {{.Status.Tone}}">{{.Status.Label}}</span>
+    </div>
+    <div class="signals">{{template "signals" .Signals}}</div>
+    <div class="mono-note">{{.RepoCount}} {{plural .RepoCount "repository" "repositories"}}{{if .SelectedName}} · {{.SelectedName}} selected{{end}}</div>
+  </a>
+  {{end}}
+</section>
+{{else}}
+<div class="panel"><p class="muted">No projects yet. Create one above to get started.</p></div>
+{{end}}
+{{end}}
