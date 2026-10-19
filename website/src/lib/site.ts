@@ -6,27 +6,25 @@
 export const site = {
   brand: "bredwood",
   brandSuffix: ".com",
-  product: "ArchitectureOS",
-  category: "Agentic DevOps",
-  tagline: "Agentic DevOps for multi-cloud infrastructure.",
+  product: "Infras OS",
+  category: "AWS infrastructure from application code",
+  tagline: "Spend less time setting up infrastructure. Spend more time building your product.",
   /** Short, for metadata and index cards. */
   description:
-    "ArchitectureOS designs, deploys and maintains your cloud infrastructure. Connect your repository, choose between costed designs, and get Terraform you own.",
+    "Infras OS helps AWS-based engineering teams generate understandable, ready-to-run infrastructure configurations from their application code.",
   /** Long, for the hero. */
   heroSubheadline:
-    "Connect your repository. ArchitectureOS learns how your application works, proposes up to three infrastructure designs with the tradeoffs named and the running cost estimated, then generates, deploys and maintains the Terraform across AWS and GCP.",
+    "Spend less time manually piecing together infrastructure configurations. Infras OS helps growing engineering teams generate understandable, ready-to-run AWS infrastructure configurations from their application code.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://bredwood.com").replace(/\/$/, ""),
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@bredwood.com",
 } as const;
 
 export const nav = [
-  { label: "Problems", href: "/#problems" },
+  { label: "Problem", href: "/#problems" },
   { label: "How It Works", href: "/#how-it-works" },
-  { label: "Multi-Cloud", href: "/#multi-cloud" },
+  { label: "Who It's For", href: "/#audience" },
   { label: "Blog", href: "/blog" },
-  { label: "Design Partners", href: "/#design-partners" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Early Access", href: "/#contact" },
 ] as const;
 
 /** Interest values understood by the lead capture form. */

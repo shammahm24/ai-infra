@@ -145,14 +145,14 @@ export default function LeadForm() {
   return (
     <form onSubmit={handleSubmit} className="card relative p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-[1.0625rem] text-ink">Request early access</h3>
+        <h3 className="text-[1.0625rem] text-ink">Apply for early access</h3>
         <span className="chip border-burgundy/30 bg-burgundy/5 text-burgundy">
           {interestLabels[interest]}
         </span>
       </div>
 
       <p className="mt-3 text-[0.8125rem] text-ink-soft">
-        Tell us what you are dealing with. It directly shapes what we build next.
+        Tell us what slows you down. It shapes what we build next.
       </p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -218,7 +218,7 @@ export default function LeadForm() {
 
         <Field
           id="challenge"
-          label="Biggest architecture challenge"
+          label="Biggest infrastructure challenge"
           error={fieldErrors.challenge}
           className="sm:col-span-2"
         >
@@ -227,7 +227,7 @@ export default function LeadForm() {
             name="challenge"
             required
             rows={4}
-            placeholder="Where does your architecture knowledge break down today?"
+            placeholder="What slows you down today?"
             className="field resize-y"
             value={values.challenge}
             onChange={update("challenge")}
@@ -255,7 +255,7 @@ export default function LeadForm() {
       </div>
 
       <button type="submit" disabled={busy} className="btn btn-primary mt-6 w-full disabled:opacity-60 sm:w-auto">
-        {busy ? "Sending…" : "Request Early Access"}
+        {busy ? "Sending…" : "Apply for Early Access"}
       </button>
 
       <p className="mt-3 text-[0.75rem] text-ink-mute">

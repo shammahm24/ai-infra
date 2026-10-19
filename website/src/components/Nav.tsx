@@ -41,7 +41,7 @@ export default function Nav() {
 
         <div className="hidden lg:block">
           <Link href="/?interest=early-access#contact" className="btn btn-primary">
-            Request Early Access
+            Apply for Early Access
           </Link>
         </div>
 
@@ -79,7 +79,7 @@ export default function Nav() {
               href="/?interest=early-access#contact"
               className="btn btn-primary mt-4 w-full"
             >
-              Request Early Access
+              Apply for Early Access
             </Link>
           </nav>
         </div>

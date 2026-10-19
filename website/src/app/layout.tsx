@@ -13,7 +13,7 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const headline = `${site.product} — Design, build, and run your infrastructure from one platform`;
+const headline = `${site.product} — Go from application code to AWS infrastructure, faster`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -24,14 +24,12 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.brand,
   keywords: [
-    "agentic devops",
-    "cloud infrastructure automation",
     "infrastructure as code",
-    "multi-cloud",
+    "infrastructure automation",
     "terraform",
     "aws",
-    "gcp",
-    "architecture",
+    "devops",
+    "platform engineering",
   ],
   authors: [{ name: site.brand }],
   openGraph: {

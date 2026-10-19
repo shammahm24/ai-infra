@@ -28,7 +28,7 @@ export default function ProductPreview() {
               */}
               <img
                 src={screen.src}
-                alt={`ArchitectureOS interface screen ${index + 1}`}
+                alt={`Infras OS interface screen ${index + 1}`}
                 width={screen.width}
                 height={screen.height}
                 loading="lazy"

@@ -35,7 +35,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} {site.brand}. All rights reserved.
           </p>
           <p>
-            {site.product} is in active development with a small group of design partners.
+            {site.product} is in active development with a small group of early-access teams.
           </p>
         </div>
       </div>
